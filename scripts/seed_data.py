@@ -43,7 +43,7 @@ async def create_admin_user():
         "full_name": "Store Admin",
         "phone": "+1-555-0100",
         "role": "admin",
-        "hashed_password": pwd_context.hash("admin123"),
+        "hashed_password": pwd_context.hash("admin123"[:72]),
         "created_at": datetime.now(timezone.utc).isoformat(),
         "is_active": True
     }
