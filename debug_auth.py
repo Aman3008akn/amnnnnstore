@@ -5,7 +5,8 @@ base_url = "https://stylish-ecom-1.preview.emergentagent.com"
 api_url = f"{base_url}/api"
 
 # Test user registration and immediate login
-test_email = "debug_test@test.com"
+from datetime import datetime
+test_email = f"debug_test_{datetime.now().strftime('%H%M%S')}@test.com"
 test_password = "TestPass123!"
 
 print("Testing user registration and login...")
