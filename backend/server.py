@@ -491,7 +491,7 @@ async def validate_coupon(code: str, order_amount: float, current_user: User = D
     if coupon.get("max_uses") and coupon.get("used_count", 0) >= coupon["max_uses"]:
         raise HTTPException(status_code=400, detail="Coupon usage limit exceeded")
     
-    if coupon.get("expiry_date") and datetime.fromisoformat(coupon["expiry_date"]) < datetime.now(timezone.utc):
+    if coupon.get("expiry_date") and datetime.fromisoformat(coupon["expiry_date"]).replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
         raise HTTPException(status_code=400, detail="Coupon has expired")
     
     discount = 0
