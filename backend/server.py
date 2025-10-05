@@ -232,10 +232,10 @@ async def register(user: UserCreate):
     hashed_password = get_password_hash(user.password)
     user_dict = user.dict()
     user_dict.pop("password")
-    user_dict["hashed_password"] = hashed_password
     
     new_user = User(**user_dict)
     user_data = prepare_for_mongo(new_user.dict())
+    user_data["hashed_password"] = hashed_password
     
     await db.users.insert_one(user_data)
     return new_user
